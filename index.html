@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroSIG Sinaloa | Sistema de Información Geográfica Agrícola</title>
+  <meta name="description" content="Conoce el Sistema de Información Geográfica de la actividad agrícola en Sinaloa: sus casos de uso, su metodología y el acceso al sistema.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+
+      <div class="brand-block">
+        <!--
+          LOGOS: coloca tus archivos en la carpeta img/ con estos nombres:
+            img/logo-unam.png · img/logo-encit.png · img/escudo-sinaloa.png
+          Si un archivo no existe, se muestra un texto de respaldo.
+        -->
+        <div class="logos" aria-label="Instituciones participantes">
+          <img src="logo_unam.png" alt="Universidad Nacional Autónoma de México" data-fallback="UNAM">
+          <span class="logo-sep" aria-hidden="true"></span>
+          <img src="logo ensi_blanco_fondoblanco.png" alt="Escuela Nacional de Ciencias de la Tierra" data-fallback="ENCiT">
+          <span class="logo-sep" aria-hidden="true"></span>
+          <img src="escudo.webp" alt="Escudo del Estado de Sinaloa" data-fallback="Sinaloa">
+        </div>
+        <a href="#inicio" class="brand-text" aria-label="AgroSIG Sinaloa, inicio">Agro<b>SIG</b> Sinaloa</a>
+      </div>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#sistema">El sistema</a>
+        <a href="#casos">Casos de uso</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#casos" class="btn btn-primary sm nav-cta">Ir a los casos de uso</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PORTADA ============ -->
+    <section class="hero" id="inicio">
+      <!-- Para usar una foto real, guarda img/campo-hero.jpg (si no existe, se usa la ilustración). -->
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="chip"><span class="dot"></span> Sistema de Información Geográfica</span>
+          <h1>La agricultura de <span class="grad">Sinaloa</span>,<br>vista desde el territorio.</h1>
+          <p class="lead">Un sistema web para conocer cómo cambia el uso de suelo agrícola en el estado y consultar las estadísticas de producción por cultivo, año y municipio.</p>
+          <div class="hero-cta">
+            <a href="#casos" class="btn btn-primary">
+              Ir al sistema
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#sistema" class="btn btn-light">Conocer más</a>
+          </div>
+        </div>
+
+        <ul class="hero-stats">
+          <li><strong data-count="18">0</strong><span>municipios de Sinaloa</span></li>
+          <li><strong data-count="2">0</strong><span>casos de uso</span></li>
+          <li><strong data-count="4">0</strong><span>etapas metodológicas</span></li>
+        </ul>
+      </div>
+      <a href="#sistema" class="scroll-hint" aria-label="Desplazarse hacia abajo">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ EL SISTEMA ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2>Situación agrícola de Sinaloa</h2>
+          <p class="body-lg">Sinaloa es el principal referente agroalimentario de México debido a su extraordinaria capacidad productiva y su rol estratégico en la seguridad alimentaria del país; sin embargo, su dinámica agrícola enfrenta retos críticos derivados de la variabilidad climática, la disponibilidad hídrica y la reconversión productiva. Este Sistema de Información Geográfica (SIG) nace de la necesidad de integrar el análisis geoespacial con la estadística productiva oficial (SIAP) en una sola plataforma de consulta accesible.</p>
+          <p class="body-lg">Al combinar la detección cartográfica de ganancia y pérdida de superficie agrícola de riego (CU-01) con un tablero dinámico de tendencias históricas y proyecciones (CU-02), el sistema permite responder no solo dónde está cambiando el territorio, sino qué impacto económico y productivo generan dichas transformaciones a nivel municipal y por cultivo. De esta manera, constituye una herramienta de apoyo para la planeación territorial, la gestión eficiente del agua y la evaluación de la seguridad alimentaria en la entidad dedicado para investigadores, estudiantes, productores y tomadores de desiciones.</p>
+
+        </div>
+        <a href="#casos" class="btn btn-white">
+          Ir al sistema
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="sistema">
+      <div class="container two-col-layout">
+        <div class="reveal">
+          <span class="eyebrow">¿En qué consiste?</span>
+          <h2>Un SIG para entender la actividad agrícola del estado</h2>
+          <p class="body-lg">AgroSIG Sinaloa es un Sistema de Información Geográfica en línea que reúne información geoespacial y estadística sobre la agricultura de Sinaloa y la presenta de forma visual e interactiva.</p>
+          <p class="body-lg"> <strong>Objetivo:</strong> Conocer espacial y estadísticamente la situación agraria de Sinaloa desde un SIG para la óptima toma de desiciones sobre el ordenamiento y planeación rural.</p>
+          <a href="#casos" class="btn btn-primary">Abrir el sistema</a>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature">
+            <span class="f-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <h3>Información geográfica</h3>
+            <p>Ubicar y cuantificar el cambio de uso de suelo agrícola en Sinaloa a nivel estatal.</p>
+          </article>
+          <article class="feature">
+            <span class="f-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+            <h3>Estadísticas de producción</h3>
+            <p>Analizar las estadísticas de producción agícola mediante un tablero dinámico.</p>
+          </article>
+          <article class="feature">
+            <span class="f-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Análisis en el tiempo</h3>
+            <p>Comparar la producción, rendimiento y superficie agícola entre distintos periodos para ver tendencias y cambios.</p>
+          </article>
+          <article class="feature">
+            <span class="f-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+            <h3>Acceso desde la web</h3>
+            <p>Permitir al usuario descargar información vectorial y tabular Consulta interactiva desde computadora, tableta o celular.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASOS DE USO ============ -->
+    <section class="section alt" id="casos">
+      <div class="container">
+        <header class="section-head center reveal">
+          <span class="eyebrow">Casos de uso</span>
+          <h2>Dos formas de explorar la agricultura de Sinaloa</h2>
+          <p>El sistema está organizado en dos casos de uso que responden a preguntas distintas sobre el territorio agrícola.</p>
+        </header>
+
+        <!-- Caso 1 -->
+        <article class="case reveal">
+          <figure class="case-media">
+            <!-- Puedes sustituir por una captura de tu sistema: img/caso-uso-suelo.jpg -->
+            <img src="cu1_cus.png" data-fallback-src="img/caso-uso-suelo.svg" alt="Mapa de uso de suelo agrícola con zonas de cambio" loading="lazy">
+          </figure>
+          <div class="case-body">
+            <span class="tag">Caso de uso 1</span>
+            <h3>Cambio de uso de suelo agrícola (2016-2021)</h3>
+            <p>Permite identificar dónde ha crecido o disminuido la superficie dedicada a la agricultura en Sinaloa de 2016 a 2021.</p>
+            <ul class="check-list">
+              <li>Visualizar la superficie agrícola por municipio.</li>
+              <li>Calcula la pérdida de superficie en hectáreas.</li>
+              <li>Detectar zonas de expansión (verde) y de pérdida de superficie (rojo).</li>
+            </ul>
+            <a href="../cu1_agricultura/index.html" class="btn btn-primary" target="_blank">Abrir este caso de uso</a>
+          </div>
+        </article>
+
+        <!-- Caso 2 -->
+        <article class="case reverse reveal">
+          <figure class="case-media">
+            <!-- Puedes sustituir por una captura de tu sistema: img/caso-produccion.jpg -->
+            <img src="caso_uso_2.png" data-fallback-src="caso_uso_2.png" alt="Gráficas de estadísticas de producción agrícola" loading="lazy">
+          </figure>
+          <div class="case-body">
+            <span class="tag">Caso de uso 2</span>
+            <h3>Tablero dinámico de estadísticas de producción agrícola (2016-2025)</h3>
+            <p>Permite analizar las estadísticas de producción agrícola de 2016 a 2025 en Sinaloa para concoer cuánto se produce, de qué cultivos y en qué municipios.</p>
+            <ul class="check-list">
+              <li>Consultar la producción por cultivo y por año.</li>
+              <li>Comparar municipios entre sí.</li>
+              <li>Explorar tendencias mediante gráficas y tablas.</li>
+            </ul>
+            <a href="../CU2/dashboard_agricola_sinaloa_02.html" class="btn btn-primary" target="_blank">Abrir este caso de uso</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ METODOLOGÍA ============ -->
+    <section class="section" id="metodologia">
+      <div class="container">
+        <header class="section-head center reveal">
+          <span class="eyebrow">Metodología</span>
+          <h2>¿Cómo se construye el sistema?</h2>
+          <p>Un flujo de trabajo que va de los datos de origen a la consulta en línea.</p>
+        </header>
+
+        <div class="steps reveal">
+          <div class="step"><span class="step-n">1</span><h3>Adquisición de datos</h3><p>Descarga de las series de uso de suelo y vegetación del INEGI de 2016 y 2021, así como las estadísticas agrícolas del Anuario Estadístico de la Producción Agrícola del SIAP.</p></div>
+          <div class="step"><span class="step-n">2</span><h3>Procesamiento</h3><p>Reclasificación y homologación de coberturas asignando claves de entidad y cálculos de área en hectáreas para la creación de tablas maestras de uso de suelo por periodo. Por parte de las estadística agrícolas de organizaron y agruparon por variable y municipio.</p></div>
+          <div class="step"><span class="step-n">3</span><h3>Almacenamiento</h3><p>Organización y almacenamiento de las capas en una base de datos espacial (PostgreSQL). Además del almacenamiento de estilos de capas para su óptima visualización.</p></div>
+          <div class="step"><span class="step-n">4</span><h3>Publicación y Diseño web</h3><p>Publicación de las capas de información en Geoserver para su posterior visualización en un SIG interactivo.</p></div>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card src"><h3>Uso de suelo y vegetación</h3><p>Capas de uso del suelo y vegetación de las Series de uso de suelo y vegetación del <a href="https://www.inegi.org.mx">INEGI</a></p></article>
+          <article class="card src"><h3>Producción agrícola</h3><p>Estadísticas oficiales de superficie sembrada y cosechada, producción y rendimiento del <a href="https://nube.agricultura.gob.mx/cierre_agricola/">SIAP</a>.</p></article>
+          <article class="card src"><h3>Límites territoriales</h3><p>Marco geoestadístico para delimitar los 18 municipios de Sinaloa del <a href="https://www.inegi.org.mx">INEGI</a>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LLAMADO A LA ACCIÓN ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2>Explora el territorio agrícola de Sinaloa</h2>
+          <p>Entra al sistema y consulta mapas, gráficas y estadísticas.</p>
+        </div>
+        <a href="#casos" class="btn btn-white">
+          Ir al sistema
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-text">Agro<b>SIG</b> Sinaloa</strong>
+        <p class="inst">Universidad Nacional Autónoma de México · Escuela Nacional de Ciencias de la Tierra</p>
+        <p>Proyecto de la asignatura Diseño de Sistemas de Información Geográfica. Profesor: Mtro. Rodrigo Jiménez Valle</p>
+      </div>
+      <div class="footer-links">
+        <a href="#sistema">El sistema</a>
+        <a href="#casos">Casos de uso</a>
+        <a href="#metodologia">Metodología</a>
+      </div>
+
+<!-- CRÉDITOS Y REDES SOCIALES: cambia el nombre y las direcciones (href) por las tuyas -->
+<div class="credits">
+  <p class="credit-line">Créditos: <strong>Eric Arturo García Monroy</strong></p>
+  <p class="follow">Sígueme</p>
+  <ul class="social">
+    <li>
+      <a href="https://www.facebook.com/share/19L5xDsuUM/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.instagram.com/eric11_zeens?rpxt=MTNtczlqb3phb3E4cw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/in/eric-arturo-garc%C3%ADa-monroy-309533433?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="1.9"/><rect x="5" y="10" width="3" height="9"/><path d="M11 10h3v1.5c.6-1 1.8-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V19h-3v-4.2c0-1.2-.1-2.4-1.6-2.4s-1.9 1.1-1.9 2.3V19h-3z"/></svg>
+      </a>
+    </li>
+  </ul>
+</div>
+</div>
+<div class="container footer-bottom">
+<span>© <span id="year"></span> AgroSIG Sinaloa</span>
+<a href="#inicio">Volver arriba ↑</a>
+</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+
